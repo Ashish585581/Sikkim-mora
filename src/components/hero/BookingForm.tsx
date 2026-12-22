@@ -62,10 +62,10 @@ export const BookingForm: React.FC = () => {
     setIsSubmitting(true);
 
     const whatsappUrl = buildBookingWhatsAppUrl(formData);
-    
-    // Brief visual feedback before redirect
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // Brief visual feedback after opening WhatsApp
     setTimeout(() => {
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setIsSubmitting(false);
     }, 200);
   };

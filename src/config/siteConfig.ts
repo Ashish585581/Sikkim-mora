@@ -32,10 +32,10 @@ export interface SiteConfig {
   };
 }
 
-const configuredPhone = (import.meta as any).env?.VITE_PHONE_NUMBER || "+919876543210";
-const configuredPhoneDisplay = (import.meta as any).env?.VITE_PHONE_DISPLAY || "+91 98765 43210";
-const configuredWhatsApp = (import.meta as any).env?.VITE_WHATSAPP_NUMBER || "919876543210";
-const configuredWhatsAppDisplay = (import.meta as any).env?.VITE_WHATSAPP_DISPLAY || "+91 98765 43210";
+const configuredPhone = (import.meta as any).env?.VITE_PHONE_NUMBER || "+917908343638";
+const configuredPhoneDisplay = (import.meta as any).env?.VITE_PHONE_DISPLAY || "+91 79083 43638";
+const configuredWhatsApp = (import.meta as any).env?.VITE_WHATSAPP_NUMBER || "917908343638";
+const configuredWhatsAppDisplay = (import.meta as any).env?.VITE_WHATSAPP_DISPLAY || "+91 79083 43638";
 const configuredEmail = (import.meta as any).env?.VITE_EMAIL || "info@example.com";
 const configuredSiteUrl = (import.meta as any).env?.VITE_SITE_URL || "https://sikkimora.com";
 

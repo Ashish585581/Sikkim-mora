@@ -6,82 +6,71 @@ import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 import { useCurrentPath, navigateTo } from '../../utils/navigation';
 
+const NAV_LINKS = [
+  { name: 'Home', href: '#hero', path: '/' },
+  { name: 'Our Cabs', href: '/cabs', path: '/cabs' },
+  { name: 'Services', href: '#services', path: '/' },
+  { name: 'Taxi Fares', href: '/taxi-fares', path: '/taxi-fares' },
+  { name: 'Destinations', href: '#destinations', path: '/' },
+  { name: 'Packages', href: '/packages', path: '/packages' },
+  { name: 'Why Us', href: '#why-choose-us', path: '/' },
+  { name: 'Reviews', href: '#testimonials', path: '/' },
+  { name: 'Contact', href: '#contact', path: '/' },
+] as const;
+
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('#hero');
+  const [scrollSection, setScrollSection] = useState('#hero');
   const currentPath = useCurrentPath();
 
-  const navLinks = [
-    { name: 'Home', href: '#hero', path: '/' },
-    { name: 'Our Cabs', href: '/cabs', path: '/cabs' },
-    { name: 'Services', href: '#services', path: '/' },
-    { name: 'Taxi Fares', href: '/taxi-fares', path: '/taxi-fares' },
-    { name: 'Destinations', href: '#destinations', path: '/' },
-    { name: 'Packages', href: '/packages', path: '/packages' },
-    { name: 'Why Us', href: '#why-choose-us', path: '/' },
-    { name: 'Reviews', href: '#testimonials', path: '/' },
-    { name: 'Contact', href: '#contact', path: '/' },
-  ];
+  const activeSection =
+    currentPath === '/cabs' || currentPath === '/packages' || currentPath === '/taxi-fares'
+      ? currentPath
+      : currentPath === '/our-founder'
+        ? ''
+        : scrollSection;
 
   useEffect(() => {
-    if (currentPath === '/cabs') {
-      setActiveSection('/cabs');
-      return;
-    }
-    if (currentPath === '/packages') {
-      setActiveSection('/packages');
-      return;
-    }
-    if (currentPath === '/taxi-fares') {
-      setActiveSection('/taxi-fares');
-      return;
-    }
-    if (currentPath === '/our-founder') {
-      setActiveSection('');
-      return;
-    }
-
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      setIsScrolled(window.scrollY > 20);
+
+      if (currentPath !== '/') {
+        return;
       }
 
       // Track active section based on scroll position on homepage
       const scrollPosition = window.scrollY + 140;
-      const hashLinks = navLinks.filter(l => l.href.startsWith('#'));
+      const hashLinks = NAV_LINKS.filter(l => l.href.startsWith('#'));
       for (let i = hashLinks.length - 1; i >= 0; i--) {
         const targetId = hashLinks[i].href.substring(1);
         const section = document.getElementById(targetId);
         if (section) {
           const top = section.offsetTop;
           if (scrollPosition >= top) {
-            setActiveSection(hashLinks[i].href);
+            setScrollSection(hashLinks[i].href);
             return;
           }
         }
       }
-      setActiveSection('#hero');
+      setScrollSection('#hero');
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentPath]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof navLinks[0]) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: (typeof NAV_LINKS)[number]) => {
     e.preventDefault();
     setMobileMenuOpen(false);
 
     if (link.href === '/cabs' || link.href === '/packages' || link.href === '/taxi-fares') {
-      setActiveSection(link.href);
       navigateTo(link.href);
       return;
     }
 
     // Hash link
-    setActiveSection(link.href);
+    setScrollSection(link.href);
     if (currentPath !== '/') {
       navigateTo('/', link.href);
     } else {
@@ -170,7 +159,7 @@ export const Header: React.FC = () => {
 
           {/* CENTER: Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-            {navLinks.map((link) => {
+            {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href;
               return (
                 <a
@@ -253,7 +242,7 @@ export const Header: React.FC = () => {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#F9F6F0] border-b border-[#E3DAC9] px-4 pt-3 pb-6 shadow-xl">
             <div className="flex flex-col space-y-1">
-              {navLinks.map((link) => {
+              {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.href;
                 return (
                   <a

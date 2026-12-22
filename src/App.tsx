@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCurrentPath } from './utils/navigation';
+import { updateRouteSeo } from './utils/seo';
 import { Header } from './components/layout/Header';
 import { Hero } from './components/hero/Hero';
 import { QuickHighlights } from './components/trust/QuickHighlights';
@@ -25,6 +26,10 @@ import { FounderPage } from './components/founder/FounderPage';
 export function App() {
   const currentPath = useCurrentPath();
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
+
+  useEffect(() => {
+    updateRouteSeo(currentPath);
+  }, [currentPath]);
 
   const isCabsPage = currentPath === '/cabs';
   const isPackagesPage = currentPath === '/packages';
