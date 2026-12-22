@@ -24,45 +24,30 @@ export const DestinationsSection: React.FC = () => {
               key={dest.id}
               className="bg-white rounded-2xl overflow-hidden border border-[#E3DAC9] hover:border-[#22A657] shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
             >
-              {/* Destination Image with Badges */}
-              <div className="relative h-52 sm:h-56 w-full overflow-hidden">
-                <img
-                  src={dest.image}
-                  alt={dest.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-
-                {/* State Tag */}
-                <div className="absolute top-3 left-3">
-                  <Badge variant="teal" size="sm">
-                    {dest.state}
-                  </Badge>
-                </div>
-
-                {/* Elevation Tag */}
-                <div className="absolute top-3 right-3">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
-                    <MapPin className="w-3 h-3 text-[#D2A14E]" />
-                    {dest.elevation}
-                  </span>
-                </div>
-
-                {/* Destination Name Overlay */}
-                <div className="absolute bottom-3 left-3 right-3">
-                  <h3 className="text-xl font-bold text-white tracking-tight">
-                    {dest.name}
-                  </h3>
-                  <p className="text-xs text-[#D2A14E] font-medium truncate">
-                    {dest.tagline}
-                  </p>
-                </div>
-              </div>
-
               {/* Body Content */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
+                  {/* Badges Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <Badge variant="teal" size="sm">
+                      {dest.state}
+                    </Badge>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1F2937] bg-[#F1ECE1] px-2.5 py-1 rounded-full border border-[#E3DAC9]">
+                      <MapPin className="w-3 h-3 text-[#D2A14E]" />
+                      {dest.elevation}
+                    </span>
+                  </div>
+
+                  {/* Destination Name & Tagline */}
+                  <div className="mb-3">
+                    <h3 className="text-xl font-bold text-[#1F2937] tracking-tight">
+                      {dest.name}
+                    </h3>
+                    <p className="text-xs text-[#596F59] font-medium">
+                      {dest.tagline}
+                    </p>
+                  </div>
+
                   <p className="text-xs text-[#4B5563] leading-relaxed">
                     {dest.description}
                   </p>

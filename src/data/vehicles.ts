@@ -614,14 +614,14 @@ export const vehicles: Vehicle[] = [
   },
 
   // ==========================================
-  // PRESERVED VEHICLES (Not part of Segments A–E)
+  // ADDITIONAL SUV / MUV VEHICLES (Segment A)
   // ==========================================
   {
     id: 'mahindra-xylo',
     name: 'Mahindra Xylo',
     category: 'SUV / MUV',
     tagline: 'Rugged power with extra headroom and generous legroom for group travel',
-    image: '/vehicle-placeholder.svg',
+    image: '/mahindra-xylo.jpg',
     seats: '6–7 Seats',
     seatsCount: 7,
     luggage: '4–5 Large Bags + Roof Rack',
@@ -699,7 +699,8 @@ export const cabSegments: CabSegment[] = [
       { vehicle: vehiclesById['toyota-innova-crysta'] },
       { vehicle: vehiclesById['toyota-innova'] },
       { vehicle: vehiclesById['mahindra-xuv700'] },
-      { vehicle: vehiclesById['maruti-ertiga'] }
+      { vehicle: vehiclesById['maruti-ertiga'] },
+      { vehicle: vehiclesById['mahindra-xylo'] }
     ]
   },
   {
