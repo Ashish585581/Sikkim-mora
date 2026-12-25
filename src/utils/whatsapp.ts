@@ -113,3 +113,11 @@ export function buildDestinationBookingUrl(destinationName: string): string {
 
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Builds formatted WhatsApp message for holiday tour package inquiry (no pricing)
+ */
+export function buildHolidayPackageInquiryUrl(packageName: string, duration: string): string {
+  const message = `Hello, I am interested in the ${packageName} (${duration}) tour package. Please share more information regarding availability, inclusions and booking details.`;
+  return getWhatsAppChatUrl(message);
+}
